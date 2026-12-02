@@ -17,6 +17,21 @@ const heroQuery = `*[_type == "hero"][0]{
     heroImage,
   }`
 
+  const servicesQuery = `*[_type == "services"][0]{
+    eyebrow,
+    heading,
+    subheading,
+    serviceCards[]{
+      _key,
+      serviceName,
+      price,
+      description,
+      features,
+      buttonText
+    },
+    disclaimer
+  }`
+
 export function urlFor(source) {
   return builder.image(source)
 }
@@ -25,3 +40,8 @@ export async function getHeroContent() {
   const data = await client.fetch(heroQuery)
   return data
 }
+
+export async function getServicesContent() {
+  return client.fetch(servicesQuery)
+}
+

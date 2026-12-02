@@ -1,2 +1,4 @@
-import Hero from './hero.js'
-export const schemaTypes = [Hero, Services]
+import hero from './hero.js'
+import services from './services.js'
+
+export const schemaTypes = [hero, services]
