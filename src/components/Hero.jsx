@@ -6,7 +6,6 @@ import CleanSink from "../images/cleansink.jpg"
 
 export default function Hero() {
   const { sanityContent } = useSanityContent(getHeroContent)
- 
 
   const fallbackImage = CleanSink
 
@@ -62,7 +61,11 @@ export default function Hero() {
             className="aspect-video w-full rounded-lg object-cover lg:aspect-square"
             src={
               sanityContent?.heroImage?.asset
-                ? urlFor(sanityContent.heroImage).url()
+                 ? urlFor(sanityContent.heroImage)
+                .width(1000)
+                .quality(80)
+                .auto("format")
+                .url()
                 : fallbackImage
             }
             alt="A clean sink."

@@ -55,6 +55,7 @@ export default function OurWork() {
                   projectOne.afterImage?.asset
                     ? urlFor(projectOne.beforeImage)
                         .width(600)
+                        .quality(80)
                         .auto("format")
                         .url()
                     : DirtySink
@@ -81,6 +82,7 @@ export default function OurWork() {
                   projectOne.afterImage?.asset
                     ? urlFor(projectOne.afterImage)
                         .width(600)
+                        .quality(80)
                         .auto("format")
                         .url()
                     : CleanSink
@@ -152,6 +154,7 @@ export default function OurWork() {
                   projectTwo.afterImage?.asset
                     ? urlFor(projectTwo.beforeImage)
                         .width(600)
+                        .quality(80)
                         .auto("format")
                         .url()
                     : DirtyFan
@@ -178,6 +181,7 @@ export default function OurWork() {
                   projectTwo.afterImage?.asset
                     ? urlFor(projectTwo.afterImage)
                         .width(600)
+                        .quality(80)
                         .auto("format")
                         .url()
                     : CleanFan
@@ -249,6 +253,7 @@ export default function OurWork() {
                   projectThree.afterImage?.asset
                     ? urlFor(projectThree.beforeImage)
                         .width(600)
+                        .quality(80)
                         .auto("format")
                         .url()
                     : DirtyShelf
@@ -275,6 +280,7 @@ export default function OurWork() {
                   projectThree.afterImage?.asset
                     ? urlFor(projectThree.afterImage)
                         .width(600)
+                        .quality(80)
                         .auto("format")
                         .url()
                     : CleanShelf
