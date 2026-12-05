@@ -31,7 +31,7 @@ export default defineType({
       validation: (Rule) => Rule.required().length(4),
       options: {
         sortable: false,
-        // disableActions: ['add', 'remove', 'duplicate', 'addBefore', 'addAfter'],
+        disableActions: ['add', 'remove', 'duplicate', 'addBefore', 'addAfter'],
       },
       of: [
         defineArrayMember({

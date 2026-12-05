@@ -1,54 +1,86 @@
 import { Phone, Mail, Earth, Clock, MapPin } from "lucide-react"
+import { getFooterContent } from "../lib/sanity"
+import { useSanityContent } from "../hooks/useSanityContent.js"
 
 export default function Footer() {
+  const { sanityContent, error, loading } =
+    useSanityContent(getFooterContent)
+
+  if (loading) {
+    return <footer>Loading footer content...</footer>
+  }
+
+  if (error || !sanityContent?.footer || !sanityContent?.contact) {
+    return <footer>Unable to load footer content.</footer>
+  }
+
+  const footer = sanityContent.footer
+  const contact = sanityContent.contact
+
   return (
     <footer className="w-full bg-primary-color">
       <div className="flex flex-col gap-4 mx-auto w-full max-w-5xl px-6 py-6">
         <div className="flex w-full flex-col justify-between gap-4 md:flex-row">
           <div className="flex max-w-62.5 flex-col gap-3">
             <p className="text-sm font-semibold text-card-color">
-              Merriclean Solutions
+              {footer.companyName}
             </p>
             <p className="text-xs text-surface-text">
-              Pristine cleaning solutions for homes and businesses across
-              Southern Illinois.
+              {footer.description}
             </p>
             <div className="flex flex-col gap-1">
               <p className="text-xs font-extrabold text-surface-text">
-                Local Business
+                {footer.highlightOne}
               </p>
               <p className="text-xs font-extrabold text-surface-text">
-                Proudly Veteran-Owned
+                {footer.highlightTwo}
               </p>
               <p className="text-xs font-extrabold text-surface-text">
-                Committed to Quality
+                {footer.highlightThree}
               </p>
             </div>
           </div>
+
           <div className="flex max-w-62.5 flex-col gap-3">
             <p className="text-sm font-semibold text-card-color">
-              Get In Touch
+              {footer.contactHeading}
             </p>
             <div className="flex flex-col gap-1.5">
-              <div className="flex items-center gap-1 text-xs text-surface-text hover:underline underline-offset-4 transition-all ">
+              <div className="flex items-center gap-1 text-xs text-surface-text hover:underline underline-offset-4 transition-all">
                 <Phone size={12} />
-                <a className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary-color" href="tel:6182807014">(618)-280-7014</a>
+                <a
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary-color"
+                  href={`tel:${contact.phoneNumber?.replace(/[^\d+]/g, "")}`}
+                >
+                  {contact.phoneNumber}
+                </a>
               </div>
-              <div className="flex items-center gap-1 text-xs text-surface-text hover:underline underline-offset-4 transition-all ">
+
+              <div className="flex items-center gap-1 text-xs text-surface-text hover:underline underline-offset-4 transition-all">
                 <Mail size={12} />
-                <a className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary-color" href="mailto:tevin533@gmail.com">tevin533@gmail.com</a>
+                <a
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary-color"
+                  href={`mailto:${contact.email}`}
+                >
+                  {contact.email}
+                </a>
               </div>
-              <div className="flex items-center gap-1 text-xs text-surface-text hover:underline underline-offset-4 transition-all ">
+
+              <div className="flex items-center gap-1 text-xs text-surface-text hover:underline underline-offset-4 transition-all">
                 <Earth size={12} />
-                <a className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary-color" href="https://www.facebook.com/profile.php?id=61579963706617">
-                  Facebook: Merriclean Solutions
+                <a
+                  className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary-color"
+                  href={contact.facebookUrl}
+                >
+                  {contact.facebookName}
                 </a>
               </div>
             </div>
           </div>
+
           <div className="flex max-w-62.5 flex-col gap-3">
             <p className="text-sm font-semibold text-card-color">
-              Operations & Area
+              {footer.operationsHeading}
             </p>
             <div className="flex flex-col gap-1">
               <div>
@@ -58,13 +90,15 @@ export default function Footer() {
                     Business Hours:
                   </p>
                 </div>
+
                 <div className="mt-1 flex flex-col gap-1">
                   <p className="text-xs text-surface-text">
-                    Monday – Saturday: 8:00 AM – 6:00 PM
+                    {contact.businessHours?.split("•")[0]?.trim()}
                   </p>
-                  <p className="text-xs text-surface-text">Sunday: By Appointment</p>
+                  <p className="text-xs text-surface-text">
+                    {contact.businessHours?.split("•")[1]?.trim()}
+                  </p>
                 </div>
-
               </div>
 
               <div>
@@ -75,17 +109,20 @@ export default function Footer() {
                   </p>
                 </div>
                 <p className="mt-1 text-xs text-surface-text">
-                  Carbondale, IL & surrounding communities
+                  {footer.serviceRegion}
                 </p>
               </div>
             </div>
           </div>
         </div>
+
         <div>
-          <p className="text-xs font-extrabold text-surface-text border-t border-white/10 pt-4">© 2026 Merriclean Solutions. All rights reserved.</p>
+          <p className="text-xs font-extrabold text-surface-text border-t border-white/10 pt-4">
+            © {new Date().getFullYear()} {footer.companyName}. All rights
+            reserved.
+          </p>
         </div>
       </div>
-
     </footer>
   )
 }
