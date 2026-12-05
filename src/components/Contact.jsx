@@ -1,18 +1,32 @@
+
 import { Smartphone, Mail, Earth, Zap, Clock, ChevronRight } from "lucide-react"
+import { getContactContent } from "../lib/sanity"
+import { useSanityContent } from "../hooks/useSanityContent.js"
+
 export default function Contact() {
+  const { sanityContent } = useSanityContent(getContactContent)
+
+  const phoneNumber = sanityContent?.phoneNumber?.trim() || ""
+  const email = sanityContent?.email?.trim() || ""
+  const facebookUrl = sanityContent?.facebookUrl?.trim() || ""
+  const facebookName = sanityContent?.facebookName?.trim() || "Facebook"
+
   return (
-    <section id="contact" className="w-full scroll-mt-18 px-8 py-8">
+    <section id="contact" className="w-full scroll-mt-17 px-8 py-8">
       <div className="mx-auto flex flex-col gap-2 text-center">
         <p className="mx-auto text-xs font-extrabold tracking-wider text-muted-gold uppercase">
-          get in touch
+          {sanityContent?.eyebrow?.trim() || "Contact Us"}
         </p>
+
         <h2 className="text-[clamp(1.75rem,4.25vw,2.25rem)] font-extrabold text-primary-color">
-          Let's Make Your Space Shine.
+          {sanityContent?.heading?.trim() || "Request a Quote"}
         </h2>
+
         <p className="mx-auto max-w-2xl text-sm">
-          Tell us about your property and cleaning needs. We respond promptly
-          with customized, transparent estimates.
+          {sanityContent?.subheading?.trim() ||
+            "Tell us about your cleaning needs and we'll get in touch."}
         </p>
+
         <div className="mx-auto mt-8 flex w-full max-w-5xl flex-col-reverse items-center justify-center gap-6 lg:flex-row">
           <form
             method="POST"
@@ -27,7 +41,9 @@ export default function Contact() {
                 <input type="text" name="bot-field" />
               </label>
             </div>
+
             <input type="hidden" name="form-name" value="quote-request" />
+
             <div className="flex w-full flex-col justify-between gap-2 sm:flex-row">
               <div className="flex flex-1 flex-col gap-1">
                 <label
@@ -46,6 +62,7 @@ export default function Contact() {
                   required
                 />
               </div>
+
               <div className="flex flex-1 flex-col gap-1">
                 <label
                   className="text-left text-sm font-semibold text-primary-color"
@@ -64,6 +81,7 @@ export default function Contact() {
                 />
               </div>
             </div>
+
             <div className="flex w-full flex-col justify-between gap-2 sm:flex-row">
               <div className="flex flex-1 flex-col gap-1">
                 <label
@@ -82,6 +100,7 @@ export default function Contact() {
                   required
                 />
               </div>
+
               <div className="flex flex-1 flex-col gap-1">
                 <label
                   className="text-left text-sm font-semibold text-primary-color"
@@ -111,6 +130,7 @@ export default function Contact() {
                 </select>
               </div>
             </div>
+
             <div className="flex w-full flex-col gap-1">
               <label
                 className="text-left text-sm font-semibold text-primary-color"
@@ -135,6 +155,7 @@ export default function Contact() {
                 <option value="Other">Other</option>
               </select>
             </div>
+
             <div className="flex w-full flex-col gap-1">
               <label
                 className="text-left text-sm font-semibold text-primary-color"
@@ -151,93 +172,125 @@ export default function Contact() {
                 className="resize-none rounded-md border border-slate-300 bg-card-color px-3 py-2 text-primary-color focus:border-primary-color focus:outline-2 focus:outline-primary-color/20"
               ></textarea>
             </div>
+
             <button
               type="submit"
               className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-secondary-color py-3 font-semibold text-card-color hover:brightness-90"
             >
-              Request A Quote <ChevronRight />{" "}
+              {sanityContent?.buttonText?.trim() || "Request a Quote"}{" "}
+              <ChevronRight />
             </button>
+
             <p className="text-sm text-muted-text">
-              We respect your privacy. No spam, ever.
+              {sanityContent?.privacyMessage?.trim() ||
+                "Please provide your contact information so we can respond to your request."}
             </p>
           </form>
+
           <div className="w-full max-w-93.75 rounded-md bg-primary-color p-6 lg:self-start">
             <div className="text-left">
               <p className="text-xs font-extrabold tracking-wider text-tertiary-color uppercase">
-                direct channels
+                {sanityContent?.directChannelsLabel?.trim() ||
+                  "Direct Channels"}
               </p>
+
               <p className="text-xl font-semibold text-card-color">
-                Always Reachable
+                {sanityContent?.directChannelsHeading?.trim() ||
+                  "Get in Touch"}
               </p>
             </div>
+
             <div className="mt-4 flex flex-col gap-2">
-              <div className="flex gap-2">
-                <Smartphone
-                  className="shrink-0 rounded-full bg-tertiary-background p-1.5 text-card-color"
-                  size={30}
-                />
-                <div className="text-left">
-                  <p className="text-xs font-bold text-surface-color">
-                    Call or Text
-                  </p>
-                  <a
-                    className="text-sm font-extrabold text-card-color"
-                    href="tel:6182807014"
-                  >
-                    (618)-280-7014
-                  </a>
+              {phoneNumber && (
+                <div className="flex gap-2">
+                  <Smartphone
+                    className="shrink-0 rounded-full bg-tertiary-background p-1.5 text-card-color"
+                    size={30}
+                  />
+                  <div className="text-left">
+                    <p className="text-xs font-bold text-surface-color">
+                      Call or Text
+                    </p>
+                    <a
+                      className="text-sm font-extrabold text-card-color"
+                      href={`tel:${phoneNumber.replace(/[^\d+]/g, "")}`}
+                    >
+                      {phoneNumber}
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="flex gap-2">
-                <Mail
-                  className="shrink-0 rounded-full bg-tertiary-background p-1.5 text-card-color"
-                  size={30}
-                />
-                <div className="min-w-0 text-left">
-                  <p className="text-xs font-bold text-surface-color">
-                    Email Inquiries
-                  </p>
-                  <a
-                    className="text-sm font-extrabold wrap-break-word text-card-color"
-                    href="mailto:tevin533@gmail.com"
-                  >
-                    tevin533@gmail.com
-                  </a>
+              )}
+
+              {email && (
+                <div className="flex gap-2">
+                  <Mail
+                    className="shrink-0 rounded-full bg-tertiary-background p-1.5 text-card-color"
+                    size={30}
+                  />
+                  <div className="min-w-0 text-left">
+                    <p className="text-xs font-bold text-surface-color">
+                      Email Inquiries
+                    </p>
+                    <a
+                      className="text-sm font-extrabold wrap-break-word text-card-color"
+                      href={`mailto:${email}`}
+                    >
+                      {email}
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="flex gap-2">
-                <Earth
-                  className="shrink-0 rounded-full bg-tertiary-background p-1.5 text-card-color"
-                  size={30}
-                />
-                <div className="min-w-0 text-left">
-                  <p className="text-xs font-bold text-surface-color">
-                    Social Page
-                  </p>
-                  <a
-                    className="text-sm font-extrabold text-card-color"
-                    href="https://www.facebook.com/profile.php?id=61579963706617"
-                  >
-                    Facebook: Merriclean Solutions
-                  </a>
+              )}
+
+              {facebookUrl && (
+                <div className="flex gap-2">
+                  <Earth
+                    className="shrink-0 rounded-full bg-tertiary-background p-1.5 text-card-color"
+                    size={30}
+                  />
+                  <div className="min-w-0 text-left">
+                    <p className="text-xs font-bold text-surface-color">
+                      Social Page
+                    </p>
+                    <a
+                      className="text-sm font-extrabold text-card-color"
+                      href={facebookUrl}
+                    >
+                      {facebookName}
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="mt-8">
-              <div className="flex gap-2">
-                <Zap className="shrink-0 text-tertiary-color" size={16} />
-                <p className="text-left text-xs text-surface-color">
-                  Average response time under 2 hours during normal business
-                  hours.
+              )}
+
+              {!phoneNumber && !email && !facebookUrl && (
+                <p className="text-left text-sm text-surface-color">
+                  Please use our contact form to get in touch or
+                  request a quote.
                 </p>
-              </div>
-              <div className="flex gap-2">
-                <Clock className="shrink-0 text-tertiary-color" size={16} />
-                <p className="text-left text-xs text-surface-color">
-                  Mon–Sat: 8:00 AM – 6:00 PM • Sun: By Appointment
-                </p>
-              </div>
+              )}
             </div>
+
+            {(sanityContent?.responseTime?.trim() ||
+              sanityContent?.businessHours?.trim()) && (
+              <div className="mt-8">
+                {sanityContent?.responseTime?.trim() && (
+                  <div className="flex gap-2">
+                    <Zap className="shrink-0 text-tertiary-color" size={16} />
+                    <p className="text-left text-xs text-surface-color">
+                      {sanityContent.responseTime}
+                    </p>
+                  </div>
+                )}
+
+                {sanityContent?.businessHours?.trim() && (
+                  <div className="flex gap-2">
+                    <Clock className="shrink-0 text-tertiary-color" size={16} />
+                    <p className="text-left text-xs text-surface-color">
+                      {sanityContent.businessHours}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -23,22 +23,29 @@ export default function NavBar() {
       mediaQuery.removeEventListener("change", handleMenuScreenChange)
     }
   }, [])
-
+  
   useEffect(() => {
-    const navSections = document.querySelectorAll("section[id]")
-
     function updateActiveSection() {
+      if (window.scrollY <= 10) {
+        setVisibleSection("home")
+        return
+      }
+  
+      const navSections = document.querySelectorAll("section[id]")
       const detectionPoint = window.innerHeight * 0.25
-
+  
       navSections.forEach((section) => {
         const rect = section.getBoundingClientRect()
+  
         if (detectionPoint >= rect.top && detectionPoint < rect.bottom) {
           setVisibleSection(section.id)
         }
       })
     }
+  
     updateActiveSection()
     window.addEventListener("scroll", updateActiveSection)
+  
     return () => {
       window.removeEventListener("scroll", updateActiveSection)
     }
