@@ -1,52 +1,60 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merriclean Solutions | Cleaning Services in Southern Illinois</title>
+    <meta
+      name="description"
+      content="Merriclean Solutions provides professional residential, commercial, and deep cleaning services in Carbondale and surrounding Southern Illinois communities. Request a free quote today."
+    />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-    rel="stylesheet" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MerriClean Solutions | Cleaning Services in Southern Illinois</title>
-  <meta name="description"
-    content="Merriclean Solutions provides professional residential, commercial, and deep cleaning services in Carbondale and surrounding Southern Illinois communities. Request a free quote today." />
-</head>
+  <body>
+    <form
+      name="quote-request"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+    >
+      <div class="hidden">
+        <label>
+          Don't fill this out if you're human:
+          <input type="text" name="bot-field" />
+        </label>
+      </div>
+      <input type="text" name="fullName" />
+      <input type="email" name="email" />
+      <input type="tel" name="phoneNumber" />
 
-<body>
-  <form name="quote-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-    <div class="hidden">
-      <label>
-        Don't fill this out if you're human:
-        <input type="text" name="bot-field" />
-      </label>
-    </div>
-    <input type="text" name="fullName" />
-    <input type="email" name="email" />
-    <input type="tel" name="phoneNumber" />
+      <select name="serviceType">
+        <option value="Residential Cleaning">Residential Cleaning</option>
+        <option value="Commercial Cleaning">Commercial Cleaning</option>
+        <option value="Deep Cleaning">Deep Cleaning</option>
+        <option value="Regular Cleaning">Regular Cleaning</option>
+        <option value="General Inquiry">General Inquiry</option>
+      </select>
 
-    <select name="serviceType">
-      <option value="Residential Cleaning">Residential Cleaning</option>
-      <option value="Commercial Cleaning">Commercial Cleaning</option>
-      <option value="Deep Cleaning">Deep Cleaning</option>
-      <option value="Regular Cleaning">Regular Cleaning</option>
-      <option value="General Inquiry">General Inquiry</option>
-    </select>
+      <select name="propertyType">
+        <option value="Single Family">Single-Family Home</option>
+        <option value="Apartment / Condo">Apartment / Condo</option>
+        <option value="Townhouse / Duplex">Townhouse / Duplex</option>
+        <option value="Commercial">Commercial</option>
+        <option value="Individual Room">Individual Room</option>
+        <option value="Other">Other</option>
+      </select>
 
-    <select name="propertyType">
-      <option value="Single Family">Single-Family Home</option>
-      <option value="Apartment / Condo">Apartment / Condo</option>
-      <option value="Townhouse / Duplex">Townhouse / Duplex</option>
-      <option value="Commercial">Commercial</option>
-      <option value="Individual Room">Individual Room</option>
-      <option value="Other">Other</option>
-    </select>
-
-    <textarea name="details"></textarea>
-  </form>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+      <textarea name="details"></textarea>
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
